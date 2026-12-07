@@ -1532,3 +1532,28 @@ dialog.portfolio-video-modal[open] .portfolio-video-modal-frame iframe{
   .hero-copy h1 { font-size:clamp(60px,6.8vw,96px); }
   .hanging-photo { height:calc(100% + 100px); }
 }
+
+
+/* V28 — Separate video and graphic design portfolio categories. */
+.projects-section .project-category-title {
+  margin: 36px 0 0;
+  font-size: clamp(24px, 3vw, 34px);
+  font-weight: 800;
+  letter-spacing: -.035em;
+  line-height: 1.15;
+  text-align: left;
+}
+.projects-section .project-category-design {
+  margin-top: clamp(40px, 6vw, 72px);
+}
+.projects-section .project-grid-video,
+.projects-section .project-grid-design {
+  margin-top: 22px;
+  align-items: start;
+}
+.projects-section .project-grid-video > .project-card,
+.projects-section .project-grid-design > .project-card {
+  min-height: 0;
+  height: auto;
+  align-self: start;
+}
