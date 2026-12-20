@@ -247,3 +247,17 @@ document.addEventListener("fullscreenchange", function(){
         }
     });
 });
+
+// Keep the shortcut clear of visible WhatsApp buttons.
+const chatShortcut = document.querySelector('.wa-float');
+if (chatShortcut) {
+  const inView = new Set();
+  const chatVisibility = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (entry.isIntersecting) inView.add(entry.target);
+      else inView.delete(entry.target);
+    }
+    chatShortcut.hidden = inView.size > 0;
+  }, {rootMargin: '8px'});
+  document.querySelectorAll('main a[href^="https://wa.me/"]').forEach(link => chatVisibility.observe(link));
+}
